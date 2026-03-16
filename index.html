@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voor Mijn Lief</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body{
+  font-family:-apple-system, BlinkMacSystemFont, sans-serif;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+  overflow:hidden;
+}
+
+/* Glass panel */
+.container{
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(25px);
+  -webkit-backdrop-filter:blur(25px);
+  border-radius:30px;
+  padding:40px;
+  max-width:700px;
+  text-align:center;
+  box-shadow:0 20px 60px rgba(0,0,0,0.4);
+  color:white;
+}
+
+/* Rainbow yazı animasyonu */
+.rainbow{
+  font-weight:bold;
+  background:linear-gradient(90deg, red, orange, yellow, lime, cyan, blue, violet);
+  background-size:400%;
+  -webkit-background-clip:text;
+  color:transparent;
+  animation:rainbow 10s linear infinite;
+}
+
+@keyframes rainbow{
+  0%{background-position:0%}
+  100%{background-position:400%}
+}
+
+.title{
+  font-size:32px;
+  margin-bottom:25px;
+}
+
+button{
+  padding:15px 30px;
+  font-size:18px;
+  border:none;
+  border-radius:40px;
+  cursor:pointer;
+  background:rgba(255,255,255,0.15);
+  color:white;
+  backdrop-filter:blur(10px);
+  transition:0.25s;
+}
+
+button:hover{
+  transform:scale(1.1);
+}
+
+/* Mesaj bölümü başlangıçta gizli */
+#message{
+  display:none;
+  margin-top:30px;
+  font-size:20px;
+  line-height:1.6;
+  position:relative;
+}
+
+/* Uçan kalpler animasyonu */
+.heart{
+  position:absolute;
+  font-size:24px;
+  animation:fly 4s linear infinite;
+}
+
+@keyframes fly{
+  0%{transform:translateY(0) scale(1); opacity:1;}
+  50%{transform:translateY(-80px) scale(1.2); opacity:0.7;}
+  100%{transform:translateY(-150px) scale(1); opacity:0;}
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div class="rainbow title">Er is een verrassing!</div>
+
+<button onclick="showMessage()">Tik hier, schatje! 👅</button>
+
+<div id="message" class="rainbow">
+Mijn mooie liefje…  
+Ik wil dat je weet hoeveel ik van je hou.  
+Wanneer jij verdrietig bent, voel ik dat ook in mijn hart.  
+Daarom probeer ik je altijd gelukkig te maken en altijd naast je te staan.  
+Ik doe mijn best voor jou, omdat jij zo belangrijk voor mij bent.  
+Zonder jou weet ik eerlijk gezegd niet wat ik zou doen.  
+Jij bent mijn mooie schatje, mijn kleine baby, mijn liefde.  
+En elke dag hou ik een beetje meer van jou. ❤️
+</div>
+
+</div>
+
+<script>
+// Mesajı açma
+function showMessage(){
+  const msg = document.getElementById("message");
+  msg.style.display="block";
+  
+  // Kalpler oluştur
+  for(let i=0;i<15;i++){
+    let heart = document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*80 + "%";
+    heart.style.animationDuration= (3+Math.random()*3)+"s";
+    document.body.appendChild(heart);
+    // 4-6 saniye sonra sil
+    setTimeout(()=>{heart.remove()},6000);
+  }
+}
+</script>
+
+</body>
+</html>
